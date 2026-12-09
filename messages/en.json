@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "title": "Oh Brovi — brow, lash and nail studio in Volkovysk",
+    "description": "The Oh Brovi beauty studio at 3 Sovetskaya in Volkovysk: brows, lash lamination, manicure and pedicure, permanent makeup, tattoos and men’s haircuts. Book online via DIKIDI.",
+    "ogAlt": "Oh Brovi — a black-and-pink cover for the beauty studio in Volkovysk"
+  },
+  "site": {
+    "tagline": "Brows. Lashes. Nails."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "nav": "Main navigation",
+    "footerNav": "Footer navigation",
+    "language": "Change language",
+    "langSwitchTo": "Switch to {language}",
+    "external": "Opens in a new tab",
+    "scrollDown": "Scroll down",
+    "marquee": "Brows, lashes, nails, pedicure, permanent makeup, tattoos, haircuts, training",
+    "galleryOpen": "Open “{title}” full screen",
+    "galleryClose": "Close viewer",
+    "galleryPrev": "Previous work",
+    "galleryNext": "Next work",
+    "galleryCounter": "Work {current} of {total}"
+  },
+  "nav": {
+    "about": "Studio",
+    "services": "Services",
+    "team": "Masters",
+    "works": "Works",
+    "reviews": "Reviews",
+    "contacts": "Contacts",
+    "book": "Book"
+  },
+  "common": {
+    "bookOnline": "Book online",
+    "call": "Call",
+    "instagram": "Instagram",
+    "directions": "Directions",
+    "from": "from",
+    "hourShort": "h",
+    "minuteShort": "min",
+    "rating": "Rating",
+    "reviewsCount": "ratings",
+    "sourceNote": "Data as of December 2026",
+    "currency": "BYN"
+  },
+  "hero": {
+    "eyebrow": "Beauty studio · Volkovysk · 3 Sovetskaya",
+    "titleTop": "OH, WHAT A",
+    "titleAccent": "beauty",
+    "titleBottom": "Brows. Lashes. Nails.",
+    "lead": "A studio at 3 Sovetskaya where the look is matched not to a trend but to your character. Five masters, 29 services and a 5.0 rating on DIKIDI.",
+    "ctaPrimary": "Book online",
+    "ctaSecondary": "See services",
+    "ratingValue": "5.0",
+    "ratingLabel": "28 ratings on DIKIDI",
+    "hoursLabel": "Opening hours",
+    "hoursValue": "Daily 10:00–21:00",
+    "addressLabel": "Address",
+    "addressValue": "Volkovysk, 3 Sovetskaya",
+    "scroll": "Scroll"
+  },
+  "marquee": {
+    "items": [
+      "Brows",
+      "Lashes",
+      "Nails",
+      "Pedicure",
+      "Permanent",
+      "Tattoos",
+      "Haircuts",
+      "Training"
+    ]
+  },
+  "manifesto": {
+    "eyebrow": "01 / Manifesto",
+    "titleTop": "WE DON’T FIX.",
+    "titleAccent": "We highlight.",
+    "lead": "Beauty starts where the template ends.",
+    "p1": "Oh Brovi is a small studio in the centre of Volkovysk. Nobody here does “like everyone else”: first they look at your face, your character and your habits, then they pick up the tweezers, the brush or the nail file.",
+    "p2": "Brows, lashes, nails, permanent makeup, tattoos and men’s haircuts — six languages we use to talk about beauty. No pressure, no upselling, no “it’s trendy”.",
+    "signature": "— the Oh Brovi team",
+    "badge": "3 Sovetskaya · Volkovysk"
+  },
+  "about": {
+    "eyebrow": "02 / Studio",
+    "titleTop": "A SPACE,",
+    "titleAccent": "you come back to",
+    "lead": "Top masters, a cosy atmosphere and easy parking — that’s how the studio describes itself.",
+    "p1": "Five masters work at the studio: a brow artist, a lash lamination specialist, two nail artists and a hairdresser. Each one leads their own craft and stands behind the result personally.",
+    "p2": "We deliberately refuse to turn the studio into a conveyor belt. Timed appointments, an unhurried pace and attention to detail — that’s why guests come back and recommend us to their friends.",
+    "factMasters": "masters on the team",
+    "factServices": "services on the price list",
+    "factRating": "rating on DIKIDI",
+    "imageCaption": "The studio at 3 Sovetskaya — light, mirrors and plenty of pink"
+  },
+  "services": {
+    "eyebrow": "03 / Services",
+    "titleTop": "29 SERVICES.",
+    "titleAccent": "One aesthetic.",
+    "lead": "The studio’s full price list — from brow shaping to elaborate nail art. Prices and durations come straight from DIKIDI.",
+    "categories": {
+      "brows": "Brows",
+      "nails": "Nails",
+      "pedicure": "Pedicure",
+      "lashes": "Lashes",
+      "haircuts": "Haircuts"
+    },
+    "duration": "Duration",
+    "priceNote": "A “from” price depends on the scope of work: your master will confirm the exact cost at the consultation.",
+    "featured": "Hit",
+    "book": "Book",
+    "viewAll": "Open the full price list on DIKIDI",
+    "directionsTitle": "More directions",
+    "directionsText": "The studio also does permanent makeup, tattoos and mini tattoos, men’s haircuts and offers offline training. For prices and available dates, message us in Direct or ask at the front desk.",
+    "directionsCta": "Ask us on Instagram"
+  },
+  "team": {
+    "eyebrow": "04 / Masters",
+    "titleTop": "HANDS,",
+    "titleAccent": "you can trust",
+    "lead": "Five masters, five different specialities. Book with any of them — or let the front desk make the choice.",
+    "reviews": "{count, plural, one {# review} other {# reviews}}",
+    "noRating": "New master",
+    "book": "Book with this master",
+    "avatarAlt": "Master {name} — {role}"
+  },
+  "gallery": {
+    "eyebrow": "05 / Works",
+    "titleTop": "NO FILTERS.",
+    "titleAccent": "Almost.",
+    "lead": "Real work from the studio’s Instagram. No stock photos, no borrowed portfolios — only what was made here.",
+    "filters": {
+      "all": "All",
+      "brows": "Brows",
+      "lashes": "Lashes",
+      "nails": "Nails",
+      "permanent": "Permanent",
+      "hair": "Hair",
+      "studio": "Studio"
+    },
+    "cta": "More work on Instagram",
+    "viewOnInstagram": "View the post on Instagram",
+    "likes": "likes",
+    "imageAlt": "Work by the Oh Brovi studio: {caption}"
+  },
+  "reviews": {
+    "eyebrow": "06 / Reviews",
+    "titleTop": "THE REVIEWS",
+    "titleAccent": "speak for us",
+    "lead": "Public reviews from studio guests on DIKIDI. We don’t edit them and we don’t make up new ones.",
+    "ratingLabel": "rating",
+    "ratingsLabel": "ratings over 1.5 years",
+    "source": "DIKIDI",
+    "cta": "All reviews on DIKIDI",
+    "reviewedOn": "Rated {date}"
+  },
+  "instagram": {
+    "eyebrow": "07 / Instagram",
+    "titleTop": "STUDIO LIFE",
+    "titleAccent": "in the feed",
+    "lead": "New work, last-minute slots, backstage and the studio mood — every day at @oh_bro.vi.",
+    "followers": "followers",
+    "posts": "posts",
+    "cta": "Open Instagram",
+    "handle": "@oh_bro.vi"
+  },
+  "booking": {
+    "eyebrow": "08 / Booking",
+    "titleTop": "BOOKING",
+    "titleAccent": "in one click",
+    "lead": "Pick a service and a time on DIKIDI — or call if that feels more human.",
+    "addressLabel": "Address",
+    "addressValue": "Volkovysk, 3 Sovetskaya Street",
+    "phoneLabel": "Phone",
+    "hoursLabel": "Opening hours",
+    "hoursValue": "Daily, 10:00–21:00",
+    "instagramLabel": "Instagram",
+    "instagramValue": "@oh_bro.vi",
+    "bookingLabel": "Online booking",
+    "bookingValue": "DIKIDI",
+    "ctaBook": "Book on DIKIDI",
+    "ctaCall": "Call",
+    "ctaInstagram": "Message us on Instagram",
+    "ctaMap": "Get directions",
+    "note": "Online booking is handled by the DIKIDI platform. This site does not collect or store your data."
+  },
+  "footer": {
+    "tagline": "A beauty studio at 3 Sovetskaya. Brows, lashes, nails, pedicure, permanent makeup, tattoos and men’s haircuts.",
+    "navTitle": "Navigation",
+    "contactTitle": "Contacts",
+    "followTitle": "Social",
+    "privacy": "Privacy policy",
+    "rights": "© {year} Oh Brovi. All rights reserved.",
+    "credit": "Made in",
+    "creditLink": "Digital Belarus",
+    "sourceNote": "Prices and data as of December 2026."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Updated 10 December 2026",
+    "intro": "This site is a static showcase for the Oh Brovi studio. We respect your privacy and built the site so that it collects no personal data.",
+    "s1Title": "What data we collect",
+    "s1Text": "None. The site has no contact forms, never asks for your name, phone or email and never stores enquiries. We use no analytics, ad pixels or tracking systems.",
+    "s2Title": "Cookies and local storage",
+    "s2Text": "The site does not set cookies and does not use localStorage. The language you choose lives in the page address, not in your browser.",
+    "s3Title": "External links",
+    "s3Text": "The booking, phone and Instagram buttons lead to external services: DIKIDI, Instagram and maps. These services have their own data rules, and their privacy policies apply once you follow a link.",
+    "s4Title": "Server logs",
+    "s4Text": "The site’s hosting may automatically record technical request data (IP address, browser type, time of access) to keep the site running and secure. We do not link this data to individuals or use it for marketing.",
+    "s5Title": "Your rights",
+    "s5Text": "Because the site stores no personal data, you don’t need to request access, correction or deletion through it. If you have questions about bookings, services or studio materials, contact us directly.",
+    "s6Title": "Changes to this policy",
+    "s6Text": "If new features that affect privacy are added to the site, we will update this page and the date of the last change.",
+    "contact": "Contact the studio:",
+    "backHome": "Back to home"
+  },
+  "notFound": {
+    "eyebrow": "404 / Page not found",
+    "titleTop": "OOPS.",
+    "titleAccent": "No such page",
+    "text": "The link may be out of date. Head back home — the brows, lashes and nails are all where they should be.",
+    "cta": "Back home"
+  }
+}
