@@ -22,7 +22,7 @@ Production is deployed and verified (2026-12-10, v1 launch).
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Project         | `oh-brovi` — `prj_Z6AhqOQ0VOJwgeNzfD42BGvHBIew`, team `kuzminklk-projects`                                                            |
 | Deployment      | `dpl_4bXxjHdydvjzZxkwWiAZHe8z81vd` — **READY**, target `production`, source `git` (first build via the `production-main` deploy hook) |
-| Deployed commit | `15e60e3` — "docs: project guide, specs, decisions and deployment runbook"                                                            |
+| Deployed commit | `982045b` — "docs(qa): record the production launch, QA evidence and deployment details"                                              |
 | Canonical URL   | **<https://oh-brovi.vercel.app>**                                                                                                     |
 | Aliases         | `oh-brovi-kuzminklk-projects.vercel.app`, `oh-brovi-git-main-kuzminklk-projects.vercel.app`, immutable build host                     |
 | Git integration | connected: GitHub `kuzminklk/brows`, production branch `main`                                                                         |
@@ -43,6 +43,9 @@ Verified after `READY`:
 | `/ru/unknown-page`                                     | `404` with the localized not-found page                           |
 | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | `200`                                                             |
 | `/og/og-{ru,be,en}.jpg`, `/brand/favicon.svg`          | `200`                                                             |
+
+The URL above is the deployment whose content was manually verified. Later documentation-only
+commits rebuild byte-identical site content; re-check the deployment list if in doubt.
 
 Canonical URLs, hreflang alternates and `og:url` use `https://oh-brovi.vercel.app` because
 `NEXT_PUBLIC_SITE_URL` is set at build time; adding a custom domain later means updating that
