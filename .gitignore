@@ -1,0 +1,34 @@
+# dependencies
+/node_modules
+/.pnpm-store
+
+# next.js
+/.next/
+/.next-*/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# production
+/build
+
+# environment
+.env
+.env*.local
+
+# operating system
+.DS_Store
+*.pem
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+
+# vercel
+.vercel
+
+# local research / raw imports
+/.cache
+
+# typescript
+*.tsbuildinfo
