@@ -1,0 +1,20 @@
+/*
+ * Marquee — blush interlude strip between the ink hero and the pink manifesto.
+ * The shared Marquee primitive owns structure and animation; this module puts the
+ * strip on a surface and swaps the catalogue dot for the studio's pink heart.
+ */
+
+.strip {
+	--marquee-heart: '\2665';
+}
+
+.strip :global(.marquee-item)::after {
+	content: var(--marquee-heart);
+	display: inline-block;
+	margin-inline: var(--space-3);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: 0.34em;
+	line-height: 1;
+	color: var(--pink);
+	transform: translateY(-0.45em);
+}

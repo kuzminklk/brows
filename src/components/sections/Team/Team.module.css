@@ -1,0 +1,134 @@
+/*
+ * Team — five masters on paper. Portraits are hard-cropped squares; the master
+ * without a studio avatar gets a typographic pink initial tile instead of a face.
+ */
+
+.heading {
+	margin-block-end: var(--section-gap-tight);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-5) var(--space-4);
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	min-width: 0;
+}
+
+.portrait {
+	position: relative;
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+	margin-block-end: var(--space-2);
+	background-color: var(--hairline);
+}
+
+.photo {
+	object-fit: cover;
+	transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.initialTile {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background-color: var(--pink);
+	color: var(--ink);
+}
+
+.initial {
+	font-family: var(--font-display), var(--fallback-display);
+	font-size: var(--text-mega);
+	font-weight: var(--weight-display);
+	line-height: 0.8;
+	letter-spacing: var(--tracking-display);
+	text-transform: uppercase;
+}
+
+.cardIndex {
+	position: absolute;
+	inset-block-start: var(--space-2);
+	inset-inline-start: var(--space-2);
+	padding: var(--space-1) var(--space-2);
+	background-color: var(--ink);
+	color: var(--paper);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+}
+
+.name {
+	font-family: var(--font-display), var(--fallback-display);
+	font-size: var(--text-subtitle);
+	font-weight: var(--weight-display);
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-title);
+	text-transform: uppercase;
+}
+
+.role {
+	font-size: var(--text-meta);
+	font-weight: var(--weight-ui);
+	line-height: var(--leading-body);
+	color: var(--fg-muted);
+}
+
+.proof {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-2);
+	font-size: var(--text-small);
+	color: var(--fg-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.stars {
+	color: var(--pink);
+	letter-spacing: 0.1em;
+}
+
+.book {
+	align-self: flex-start;
+	margin-block-start: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+	.grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-6) var(--space-5);
+	}
+}
+
+@media (min-width: 64rem) {
+	.grid {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: var(--gutter);
+	}
+
+	.card:nth-child(even) {
+		margin-block-start: var(--space-8);
+	}
+}
+
+/* ---- Motion ------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	.card:hover .photo {
+		transform: scale(var(--image-zoom));
+	}
+}
+
+@media (hover: none) {
+	.card:hover .photo {
+		transform: none;
+	}
+}

@@ -1,0 +1,135 @@
+/*
+ * Booking — chapter 08 on ink, the conversion surface. Facts as a hairline definition
+ * list, four action buttons, and one hard-cropped neon interior photograph.
+ */
+
+.booking {
+	overflow: clip;
+}
+
+.heading {
+	margin-block-end: var(--section-gap-tight);
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-6);
+	align-items: start;
+}
+
+/* ---- Facts -------------------------------------------------------------- */
+
+.facts {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	border-block-start: var(--hairline-width) solid var(--hairline);
+}
+
+.fact {
+	display: grid;
+	grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+	align-items: baseline;
+	gap: var(--space-4);
+	padding-block: var(--space-4);
+	border-block-end: var(--hairline-width) solid var(--hairline);
+}
+
+.fact dt {
+	font-size: var(--text-label);
+	font-weight: var(--weight-ui);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.fact dd {
+	margin: 0;
+	font-size: var(--text-body);
+	line-height: var(--leading-body);
+}
+
+.address {
+	font-style: normal;
+}
+
+.factLink {
+	border-block-end: var(--hairline-width) solid var(--hairline-strong);
+	transition:
+		color var(--duration-base) var(--ease-out),
+		border-color var(--duration-base) var(--ease-out);
+}
+
+.factLink:hover {
+	color: var(--pink);
+	border-color: var(--pink);
+}
+
+/* ---- Photograph --------------------------------------------------------- */
+
+.figure {
+	position: relative;
+	width: 100%;
+	max-width: 30rem;
+	aspect-ratio: 1 / 1;
+	margin: 0;
+	overflow: hidden;
+	background-color: var(--hairline);
+}
+
+.photo {
+	object-fit: cover;
+}
+
+/* ---- Actions ------------------------------------------------------------ */
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	margin-block-start: var(--section-gap-tight);
+	padding-block-start: var(--space-6);
+	border-block-start: var(--hairline-width) solid var(--hairline-strong);
+}
+
+.primary {
+	width: 100%;
+}
+
+.note {
+	max-width: var(--measure);
+	margin-block-start: var(--space-5);
+	font-size: var(--text-small);
+	line-height: var(--leading-body);
+	color: var(--fg-muted);
+}
+
+@media (min-width: 48rem) {
+	.actions {
+		align-items: flex-start;
+	}
+
+	.primary {
+		width: auto;
+	}
+}
+
+@media (min-width: 64rem) {
+	.layout {
+		grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+		gap: var(--gutter) var(--section-gap-tight);
+	}
+
+	.figure {
+		grid-column: 2;
+		grid-row: 1;
+		justify-self: end;
+	}
+
+	.copy {
+		grid-column: 1;
+		grid-row: 1;
+	}
+}

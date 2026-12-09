@@ -1,0 +1,21 @@
+/*
+ * Gallery — chapter 05 on ink. The server shell owns the heading and the Instagram
+ * CTA; the irregular grid and lightbox live in GalleryGrid.module.css.
+ */
+
+.gallery {
+	overflow: clip;
+}
+
+.heading {
+	margin-block-end: var(--space-5);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	margin-block-start: var(--section-gap-tight);
+	padding-block-start: var(--space-6);
+	border-block-start: var(--hairline-width) solid var(--hairline-strong);
+}

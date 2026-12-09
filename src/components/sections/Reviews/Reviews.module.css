@@ -1,0 +1,155 @@
+/*
+ * Reviews — chapter 06 on paper. One large attributed rating summary, then the two
+ * public DIKIDI reviews as oversized quote blocks with hairline captions.
+ */
+
+.heading {
+	margin-block-end: var(--section-gap-tight);
+}
+
+/* ---- Rating summary ----------------------------------------------------- */
+
+.summary {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	column-gap: var(--space-5);
+	row-gap: var(--space-4);
+	padding-block: var(--space-5);
+	border-block: var(--hairline-width) solid var(--hairline-strong);
+	margin-block-end: var(--space-7);
+}
+
+.summaryValue {
+	font-family: var(--font-display), var(--fallback-display);
+	font-size: var(--text-display);
+	font-weight: var(--weight-display);
+	line-height: 0.82;
+	letter-spacing: var(--tracking-display);
+	font-variant-numeric: tabular-nums;
+}
+
+.summaryBody {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	min-width: 0;
+}
+
+.summaryStars {
+	color: var(--pink);
+	font-size: var(--text-small);
+	letter-spacing: 0.12em;
+}
+
+.summaryMeta {
+	font-size: var(--text-meta);
+	font-weight: var(--weight-ui);
+	line-height: var(--leading-body);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.summaryCta {
+	grid-column: 1 / -1;
+	justify-self: start;
+}
+
+/* ---- Quote cards -------------------------------------------------------- */
+
+.list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-7);
+}
+
+.review {
+	margin: 0;
+}
+
+.figure {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	height: 100%;
+	padding-block-start: var(--space-5);
+	border-block-start: var(--hairline-width) solid var(--hairline-strong);
+}
+
+.quoteMark {
+	display: none;
+	font-family: var(--font-accent), var(--fallback-accent);
+	font-style: italic;
+	line-height: 0.6;
+	color: var(--pink);
+	pointer-events: none;
+}
+
+.quote {
+	max-width: var(--measure);
+	font-size: var(--text-subtitle);
+	font-weight: var(--weight-ui);
+	line-height: var(--leading-tight);
+	letter-spacing: var(--tracking-title);
+	text-wrap: pretty;
+}
+
+.caption {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-2) var(--space-3);
+	margin-block-start: auto;
+	padding-block-start: var(--space-4);
+	border-block-start: var(--hairline-width) solid var(--hairline);
+}
+
+.captionRating {
+	display: inline-flex;
+	gap: var(--space-2);
+}
+
+.stars {
+	color: var(--pink);
+	letter-spacing: 0.1em;
+	font-size: var(--text-small);
+}
+
+.author {
+	font-size: var(--text-body);
+	font-weight: var(--weight-strong);
+}
+
+.service,
+.date {
+	font-size: var(--text-meta);
+	color: var(--fg-muted);
+}
+
+@media (min-width: 64rem) {
+	.summary {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		column-gap: var(--space-6);
+	}
+
+	.summaryCta {
+		grid-column: 3;
+		justify-self: end;
+	}
+
+	.list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--gutter);
+	}
+
+	.quoteMark {
+		display: block;
+		position: absolute;
+		inset-block-start: var(--space-6);
+		inset-inline-end: 0;
+		font-size: var(--text-mega);
+		opacity: 0.36;
+	}
+}

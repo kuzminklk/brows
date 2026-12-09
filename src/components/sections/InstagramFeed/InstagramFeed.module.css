@@ -1,0 +1,138 @@
+/*
+ * InstagramFeed — chapter 07 on blush. Real counters as editorial facts, then the eight
+ * curated posts as a film-strip grid; every tile is a real Instagram permalink.
+ */
+
+.instagram {
+	overflow: clip;
+}
+
+.top {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-6);
+	margin-block-end: var(--section-gap-tight);
+}
+
+.heading {
+	min-width: 0;
+}
+
+/* ---- Counters ----------------------------------------------------------- */
+
+.stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, auto));
+	justify-content: start;
+	gap: var(--space-5);
+	margin: 0;
+}
+
+.stat {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: var(--space-1);
+	min-width: 0;
+}
+
+.stat dt {
+	font-size: var(--text-label);
+	font-weight: var(--weight-ui);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+	white-space: nowrap;
+}
+
+.stat dd {
+	font-family: var(--font-display), var(--fallback-display);
+	font-size: var(--text-title);
+	font-weight: var(--weight-display);
+	line-height: 1;
+	letter-spacing: var(--tracking-title);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---- Film strip --------------------------------------------------------- */
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-2);
+}
+
+.item {
+	min-width: 0;
+}
+
+.tile {
+	position: relative;
+	display: block;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	background-color: var(--hairline);
+}
+
+.photo {
+	object-fit: cover;
+	filter: var(--photo-filter);
+	transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.likes {
+	position: absolute;
+	inset-block-end: var(--space-2);
+	inset-inline-start: var(--space-2);
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--space-1);
+	padding: var(--space-1) var(--space-2);
+	background-color: var(--surface-bg);
+	color: var(--surface-fg);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	font-variant-numeric: tabular-nums;
+}
+
+.likesValue {
+	font-variant-numeric: tabular-nums;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	margin-block-start: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+	.grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+}
+
+@media (min-width: 64rem) {
+	.top {
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		align-items: end;
+		gap: var(--gutter);
+	}
+
+	.stats {
+		justify-content: end;
+	}
+
+	.grid {
+		grid-template-columns: repeat(8, minmax(0, 1fr));
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.tile:hover .photo {
+		transform: scale(var(--image-zoom));
+	}
+}

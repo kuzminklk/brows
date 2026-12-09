@@ -1,0 +1,217 @@
+/*
+ * Gallery client island: tag filters, the irregular masonry grid and lightbox meta.
+ * Photos keep their natural aspect ratios; the pink duotone flash is a multiply
+ * overlay applied on hover and keyboard focus only.
+ */
+
+/* ---- Filters ------------------------------------------------------------ */
+
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin-block: var(--space-4) var(--space-6);
+	padding-block-end: var(--space-4);
+	border-block-end: var(--hairline-width) solid var(--hairline-strong);
+}
+
+.filter {
+	padding: var(--space-2) var(--space-3);
+	border: var(--hairline-width) solid var(--hairline-strong);
+	border-radius: var(--radius-2);
+	background-color: transparent;
+	color: var(--fg-muted);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	transition:
+		background-color var(--duration-base) var(--ease-out),
+		border-color var(--duration-base) var(--ease-out),
+		color var(--duration-base) var(--ease-out);
+}
+
+.filter:hover {
+	border-color: var(--surface-fg);
+	color: var(--surface-fg);
+}
+
+.filter[aria-pressed='true'] {
+	border-color: var(--pink);
+	background-color: var(--pink);
+	color: var(--ink);
+}
+
+.filter[aria-pressed='true']:hover {
+	color: var(--ink);
+}
+
+/* ---- Editorial masonry grid -------------------------------------------- */
+
+.grid {
+	columns: 2;
+	column-gap: var(--space-3);
+}
+
+.item {
+	break-inside: avoid;
+	margin-block-end: var(--space-6);
+}
+
+.figure {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+}
+
+.tile {
+	position: relative;
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	background-color: var(--hairline);
+	cursor: zoom-in;
+}
+
+.photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	filter: var(--photo-filter);
+	transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.tint {
+	position: absolute;
+	inset: 0;
+	background-color: var(--pink);
+	mix-blend-mode: multiply;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.likes {
+	position: absolute;
+	inset-block-end: var(--space-2);
+	inset-inline-start: var(--space-2);
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--space-1);
+	padding: var(--space-1) var(--space-2);
+	background-color: var(--ink);
+	color: var(--paper);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	font-variant-numeric: tabular-nums;
+}
+
+.caption {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+}
+
+.captionText {
+	font-size: var(--text-small);
+	line-height: var(--leading-body);
+	color: var(--fg-muted);
+}
+
+.permalink {
+	align-self: flex-start;
+	padding-block: var(--space-1);
+	border-block-end: var(--hairline-width) solid var(--hairline);
+	font-size: var(--text-label);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+	transition:
+		color var(--duration-base) var(--ease-out),
+		border-color var(--duration-base) var(--ease-out);
+}
+
+.permalink:hover {
+	color: var(--surface-fg);
+	border-color: var(--pink);
+}
+
+/* ---- Lightbox meta slot ------------------------------------------------- */
+
+.lightboxMeta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-3);
+}
+
+.lightboxLikes {
+	font-variant-numeric: tabular-nums;
+}
+
+.lightboxLink {
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--space-1);
+	border-block-end: var(--hairline-width) solid currentColor;
+	font-size: var(--text-label-lg);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+/* ---- Hover / focus treatment ------------------------------------------- */
+
+@media (hover: hover) {
+	.tile:hover .photo {
+		transform: scale(var(--image-zoom));
+	}
+
+	.tile:hover .tint {
+		opacity: 0.7;
+	}
+}
+
+.tile:focus-visible .photo {
+	transform: scale(var(--image-zoom));
+}
+
+.tile:focus-visible .tint {
+	opacity: 0.7;
+}
+
+/* ---- Breakpoints -------------------------------------------------------- */
+
+@media (min-width: 48rem) {
+	.grid {
+		columns: 3;
+		column-gap: var(--space-4);
+	}
+}
+
+@media (min-width: 80rem) {
+	.grid {
+		columns: 4;
+		column-gap: var(--space-5);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.photo,
+	.tint {
+		transition: none;
+	}
+
+	.tile:hover .photo,
+	.tile:focus-visible .photo {
+		transform: none;
+	}
+}

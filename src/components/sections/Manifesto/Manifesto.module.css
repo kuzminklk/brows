@@ -1,0 +1,96 @@
+/*
+ * Manifesto — the full hot-pink chapter. Black type only; the photographic accent is
+ * a single hard-cropped B&W frame with an ink address badge.
+ */
+
+.manifesto {
+	overflow: clip;
+}
+
+.heading {
+	margin-block-end: var(--section-gap-tight);
+}
+
+.body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-7);
+	align-items: start;
+}
+
+.figure {
+	position: relative;
+	width: 100%;
+	max-width: 24rem;
+	aspect-ratio: 4 / 5;
+	margin: 0;
+	overflow: hidden;
+	background-color: var(--hairline);
+}
+
+.photo {
+	object-fit: cover;
+}
+
+.badge {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline-start: 0;
+	padding: var(--space-2) var(--space-4);
+	background-color: var(--ink);
+	color: var(--paper);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+.text {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+}
+
+.lead {
+	max-width: var(--measure);
+	font-family: var(--font-display), var(--fallback-display);
+	font-size: var(--text-subtitle);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-tight);
+	letter-spacing: var(--tracking-title);
+	text-wrap: balance;
+}
+
+.paragraph {
+	max-width: var(--measure);
+	font-size: var(--text-body);
+	color: var(--fg-muted);
+}
+
+.signature {
+	padding-block-start: var(--space-4);
+	border-block-start: var(--hairline-width) solid var(--hairline-strong);
+	font-size: var(--text-label-lg);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+@media (min-width: 64rem) {
+	.body {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		gap: var(--gutter);
+	}
+
+	.figure {
+		max-width: none;
+		margin-block-start: var(--space-8);
+	}
+
+	.text {
+		padding-block-start: var(--space-6);
+	}
+}

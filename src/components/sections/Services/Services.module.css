@@ -1,0 +1,290 @@
+/*
+ * Services — the full price catalogue on paper. The category rail sticks on desktop;
+ * rows are hairline-separated and stay readable down to 360px.
+ */
+
+.services {
+	overflow: clip;
+}
+
+.heading {
+	margin-block-end: var(--section-gap-tight);
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-6);
+	align-items: start;
+}
+
+/* ---- Category rail ------------------------------------------------------ */
+
+.rail {
+	min-width: 0;
+}
+
+.railList {
+	display: flex;
+	gap: var(--space-4);
+	overflow-x: auto;
+	padding-block-end: var(--space-3);
+	border-block-end: var(--hairline-width) solid var(--hairline-strong);
+	scrollbar-width: thin;
+}
+
+.railLink {
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--space-2);
+	padding-block: var(--space-1);
+	white-space: nowrap;
+	font-size: var(--text-label-lg);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+	border-block-end: var(--hairline-width) solid transparent;
+	transition:
+		color var(--duration-base) var(--ease-out),
+		border-color var(--duration-base) var(--ease-out);
+}
+
+.railLink:hover {
+	color: var(--surface-fg);
+	border-color: var(--pink);
+}
+
+.railIndex {
+	font-family: var(--font-display), var(--fallback-display);
+	font-size: var(--text-label);
+	color: var(--fg-muted);
+}
+
+/* ---- Categories --------------------------------------------------------- */
+
+.catalogue {
+	display: flex;
+	flex-direction: column;
+	gap: var(--section-gap-tight);
+	min-width: 0;
+}
+
+.group {
+	scroll-margin-block-start: calc(var(--header-height) + var(--space-4));
+}
+
+.groupHead {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding-block-end: var(--space-3);
+	border-block-end: var(--hairline-width) solid var(--hairline-strong);
+}
+
+.groupTitle {
+	font-family: var(--font-display), var(--fallback-display);
+	font-size: var(--text-title);
+	font-weight: var(--weight-display);
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-title);
+	text-transform: uppercase;
+}
+
+.groupCount {
+	font-family: var(--font-display), var(--fallback-display);
+	font-size: var(--text-title);
+	font-weight: var(--weight-display);
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-title);
+	color: var(--fg-muted);
+}
+
+/* ---- Rows --------------------------------------------------------------- */
+
+.list {
+	display: flex;
+	flex-direction: column;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	grid-template-areas:
+		'info info book'
+		'duration price book';
+	align-items: baseline;
+	column-gap: var(--space-3);
+	row-gap: var(--space-2);
+	padding-block: var(--space-4);
+	border-block-end: var(--hairline-width) solid var(--hairline);
+}
+
+.info {
+	grid-area: info;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	min-width: 0;
+}
+
+.name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-2);
+	font-size: var(--text-body);
+	font-weight: var(--weight-ui);
+	line-height: var(--leading-tight);
+}
+
+.featured {
+	display: inline-block;
+	padding-inline: var(--space-2);
+	border-radius: var(--radius-1);
+	background-color: var(--pink);
+	color: var(--ink);
+	font-size: var(--text-label);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.description {
+	max-width: var(--measure);
+	font-size: var(--text-small);
+	line-height: var(--leading-body);
+	color: var(--fg-muted);
+}
+
+.duration {
+	grid-area: duration;
+	font-size: var(--text-meta);
+	color: var(--fg-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.price {
+	grid-area: price;
+	justify-self: end;
+	font-family: var(--font-display), var(--fallback-display);
+	font-size: var(--text-subtitle);
+	font-weight: var(--weight-display);
+	line-height: 1;
+	letter-spacing: var(--tracking-title);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.book {
+	grid-area: book;
+	align-self: center;
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border: var(--hairline-width) solid var(--hairline-strong);
+	border-radius: var(--radius-2);
+	font-size: var(--text-small);
+	color: var(--surface-fg);
+	transition:
+		background-color var(--duration-base) var(--ease-out),
+		color var(--duration-base) var(--ease-out),
+		border-color var(--duration-base) var(--ease-out);
+}
+
+.book:hover {
+	border-color: var(--surface-fg);
+	background-color: var(--surface-fg);
+	color: var(--surface-bg);
+}
+
+/* ---- Extra directions + note ------------------------------------------- */
+
+.footer {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-6);
+	margin-block-start: var(--section-gap-tight);
+	padding-block-start: var(--space-6);
+	border-block-start: var(--hairline-width) solid var(--hairline-strong);
+}
+
+.directions {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-3);
+	max-width: var(--measure);
+}
+
+.directionsTitle {
+	font-family: var(--font-display), var(--fallback-display);
+	font-size: var(--text-subtitle);
+	font-weight: var(--weight-display);
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-title);
+	text-transform: uppercase;
+}
+
+.directionsText {
+	font-size: var(--text-small);
+	color: var(--fg-muted);
+}
+
+.note {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-4);
+}
+
+.priceNote {
+	max-width: var(--rail);
+	font-size: var(--text-small);
+	color: var(--fg-muted);
+}
+
+/* ---- Desktop ------------------------------------------------------------ */
+
+@media (min-width: 64rem) {
+	.layout {
+		grid-template-columns: 15rem minmax(0, 1fr);
+		gap: var(--section-gap-tight);
+	}
+
+	.rail {
+		position: sticky;
+		top: calc(var(--header-height) + var(--space-5));
+	}
+
+	.railList {
+		flex-direction: column;
+		gap: 0;
+		overflow: visible;
+		padding-block-end: 0;
+		border-block-end: 0;
+	}
+
+	.railLink {
+		width: 100%;
+		padding-block: var(--space-3);
+		border-block-end: var(--hairline-width) solid var(--hairline);
+	}
+
+	.row {
+		grid-template-columns: minmax(0, 1fr) 7rem 8rem 2.5rem;
+		grid-template-areas: 'info duration price book';
+		align-items: center;
+	}
+
+	.footer {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: var(--gutter);
+		align-items: start;
+	}
+}

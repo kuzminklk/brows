@@ -1,0 +1,117 @@
+/*
+ * About — warm paper chapter with a wide interior photograph, a narrow secondary
+ * crop and three oversized numerals. Asymmetric: photo left, text rail right.
+ */
+
+.heading {
+	margin-block-end: var(--section-gap-tight);
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-6);
+	align-items: start;
+}
+
+.mainFigure {
+	margin: 0;
+}
+
+.mainImage {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	background-color: var(--hairline);
+}
+
+.photo {
+	object-fit: cover;
+}
+
+.caption {
+	display: block;
+	margin-block-start: var(--space-2);
+	color: var(--fg-muted);
+}
+
+.text {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+}
+
+.paragraph {
+	max-width: var(--measure);
+	font-size: var(--text-body);
+	color: var(--fg-muted);
+}
+
+.facts {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-4);
+	margin-block-start: var(--space-3);
+	padding-block-start: var(--space-5);
+	border-block-start: var(--hairline-width) solid var(--hairline-strong);
+}
+
+.fact {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: var(--space-1);
+}
+
+.factValue {
+	font-family: var(--font-display), var(--fallback-display);
+	font-size: var(--text-display);
+	font-weight: var(--weight-display);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+}
+
+.factLabel {
+	font-size: var(--text-label);
+	font-weight: var(--weight-ui);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.secondaryFigure {
+	position: relative;
+	width: 62%;
+	max-width: 18rem;
+	aspect-ratio: 1 / 1;
+	margin: 0;
+	justify-self: end;
+	overflow: hidden;
+	background-color: var(--hairline);
+}
+
+@media (min-width: 64rem) {
+	.layout {
+		grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+		gap: var(--gutter) var(--section-gap-tight);
+	}
+
+	.mainFigure {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		aspect-ratio: 4 / 5;
+	}
+
+	.text {
+		grid-column: 2;
+		grid-row: 1;
+		padding-block-start: var(--space-6);
+	}
+
+	.secondaryFigure {
+		grid-column: 2;
+		grid-row: 2;
+		width: 52%;
+	}
+}
