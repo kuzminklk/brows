@@ -1,0 +1,198 @@
+/*
+ * Global reset and document defaults for «Ох Брови».
+ * Loaded by the root layout after tokens.css and before components.css.
+ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background-color: var(--ink);
+	color: var(--paper);
+	scroll-behavior: smooth;
+	scroll-padding-top: var(--scroll-offset);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100svh;
+	overflow-x: clip;
+	background-color: var(--surface-bg);
+	color: var(--surface-fg);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-body);
+	font-weight: var(--weight-regular);
+	line-height: var(--leading-body);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+/* Block rhythm belongs to sections, so element margins are reset. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+figcaption,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+	margin: 0;
+}
+
+ul,
+ol {
+	padding: 0;
+	list-style: none;
+}
+
+/* Display headings: uppercase, tight tracking, leading below 1. */
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-display), var(--fallback-display);
+	font-weight: var(--weight-display);
+	letter-spacing: var(--tracking-display);
+	text-transform: uppercase;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: var(--text-mega);
+	line-height: var(--leading-display);
+}
+
+h2 {
+	font-size: var(--text-display);
+	line-height: var(--leading-display);
+}
+
+h3 {
+	font-size: var(--text-title);
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-title);
+}
+
+h4 {
+	font-size: var(--text-subtitle);
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-title);
+}
+
+/* Small headings are metadata, not display type. */
+h5,
+h6 {
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+strong,
+b {
+	font-weight: var(--weight-strong);
+}
+
+em,
+i {
+	font-style: italic;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+img,
+video {
+	height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+hr {
+	height: var(--hairline-width);
+	margin: 0;
+	border: 0;
+	background-color: var(--hairline);
+}
+
+[hidden] {
+	display: none !important;
+}
+
+::selection {
+	background-color: var(--pink);
+	color: var(--ink);
+}
+
+:focus-visible {
+	outline: var(--focus-width) solid var(--focus-color);
+	outline-offset: var(--focus-offset);
+}
+
+:focus:not(:focus-visible) {
+	outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0ms !important;
+	}
+
+	/* Reveal-on-scroll becomes a plain, always-visible block. */
+	[data-reveal-state='hidden'] {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+}

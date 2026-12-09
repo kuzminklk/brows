@@ -1,0 +1,13 @@
+.reveal {
+	transition:
+		opacity var(--duration-reveal) var(--ease-out) var(--reveal-delay, 0ms),
+		transform var(--duration-reveal) var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+.reveal[data-reveal-state='hidden'] {
+	opacity: 0;
+	transform: translate3d(0, var(--reveal-distance), 0);
+}
+
+/* base.css already disables transitions and forces [data-reveal-state='hidden']
+   visible under prefers-reduced-motion; nothing else to override here. */

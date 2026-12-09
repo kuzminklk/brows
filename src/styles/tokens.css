@@ -1,0 +1,184 @@
+/*
+ * «Ох Брови» design tokens — black + hot-pink editorial system.
+ * Loaded once by the root layout, before base.css and components.css.
+ *
+ * Fonts: the layout wires next/font CSS variables --font-display (Inter Tight),
+ * --font-body (Manrope) and --font-accent (Cormorant Garamond italic).
+ * Always consume a family as
+ *   font-family: var(--font-display), var(--fallback-display);
+ * so the stack resolves whether the variables live on <html> or <body>.
+ *
+ * Surfaces: .on-ink / .on-paper / .on-blush / .on-pink scope every semantic
+ * colour token. Sections and nested panels must declare a surface before
+ * using --surface-fg, --fg-muted, --hairline, --accent-display or --accent-text.
+ */
+
+:root {
+	/* Palette — the only literal colours allowed outside of photography. */
+	--ink: #0a0a0b;
+	--paper: #f5f0ea;
+	--blush: #ffd7e6;
+	--pink: #f92385;
+	--off-white: #ffffff;
+
+	/* Family fallbacks, used after the next/font variable. */
+	--fallback-display: 'Inter Tight', 'Helvetica Neue', 'Arial Narrow', Arial, sans-serif;
+	--fallback-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+	--fallback-accent: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+
+	/* Weights (next/font loads 500/700/800 display and 400/500/600 body). */
+	--weight-regular: 400;
+	--weight-ui: 500;
+	--weight-strong: 600;
+	--weight-display: 800;
+
+	/* Fluid type scale. */
+	--text-mega: clamp(4rem, 13vw, 12rem);
+	--text-display: clamp(2.75rem, 7.5vw, 6.5rem);
+	/* Long-word-safe section display size: the same scale step, but capped so a
+	   13-glyph uppercase word (e.g. «ПРОСТРАНСТВО,») still fits the 320px
+	   WCAG 1.4.10 reflow width. Use for display lines, not for the hero. */
+	--text-display-fit: min(var(--text-display), 10.5vw);
+	--text-title: clamp(1.75rem, 3.5vw, 3rem);
+	--text-subtitle: clamp(1.25rem, 2vw, 1.75rem);
+	--text-lead: clamp(1.125rem, 1.4vw, 1.375rem);
+	--text-body: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
+	--text-small: 0.9375rem;
+	--text-meta: 0.8125rem;
+	--text-label: 0.6875rem;
+	--text-label-lg: 0.75rem;
+
+	/* Leading. Display lines are set tighter than the type itself. */
+	--leading-display: 0.88;
+	--leading-heading: 1.02;
+	--leading-tight: 1.15;
+	--leading-body: 1.55;
+	--leading-label: 1.1;
+
+	/* Tracking. */
+	--tracking-display: -0.045em;
+	--tracking-title: -0.03em;
+	--tracking-label: 0.14em;
+
+	/* Spacing scale (4px base). */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 4rem;
+	--space-9: 6rem;
+	--space-10: 8rem;
+
+	/* Layout: 12-column editorial grid, huge vertical rhythm, narrow text rails. */
+	--container-max: 90rem;
+	--gutter: clamp(1.25rem, 4vw, 3.5rem);
+	--grid-columns: 12;
+	--section-gap: clamp(4.5rem, 10vw, 10rem);
+	--section-gap-tight: clamp(2.5rem, 5vw, 4.5rem);
+	--rail: 34ch;
+	--measure: 62ch;
+	/* Shared by the sticky header and by html scroll-padding-top in base.css. */
+	--header-height: clamp(4.25rem, 3rem + 5vw, 5.5rem);
+	--scroll-offset: calc(var(--header-height) + var(--space-3));
+
+	/* Hairlines and corners: the system is square by design. */
+	--hairline-width: 1px;
+	--radius-0: 0;
+	--radius-1: 1px;
+	--radius-2: 2px;
+	--radius-pill: 999px; /* reserved for the mobile sticky booking control */
+
+	/* Motion. */
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--duration-fast: 120ms;
+	--duration-base: 220ms;
+	--duration-slow: 420ms;
+	--duration-reveal: 700ms;
+	--duration-marquee: 32s;
+	--reveal-distance: 1rem;
+	--image-zoom: 1.03;
+
+	/* Photography: black and white everywhere except the reserved duotone. */
+	--photo-filter: grayscale(1) contrast(1.06);
+
+	/* Focus. */
+	--focus-width: 2px;
+	--focus-offset: 3px;
+
+	/* Layering. */
+	--z-sticky: 100;
+	--z-header: 200;
+	--z-overlay: 300;
+	--z-lightbox: 400;
+}
+
+/* Ink — the default surface: hero, gallery, booking, footer. Off-white type. */
+:root,
+.on-ink {
+	color-scheme: dark;
+	--surface-bg: var(--ink);
+	--surface-fg: var(--paper);
+	--fg-strong: var(--off-white);
+	--fg-muted: color-mix(in srgb, var(--paper) 70%, var(--ink));
+	--hairline: color-mix(in srgb, var(--paper) 16%, transparent);
+	--hairline-strong: color-mix(in srgb, var(--paper) 34%, transparent);
+	--accent-display: var(--pink);
+	--accent-text: var(--pink);
+	--focus-color: var(--pink);
+	background-color: var(--surface-bg);
+	color: var(--surface-fg);
+}
+
+/* Paper — warm off-white: about, services, team. Near-black type. */
+.on-paper {
+	color-scheme: light;
+	--surface-bg: var(--paper);
+	--surface-fg: var(--ink);
+	--fg-strong: var(--ink);
+	--fg-muted: color-mix(in srgb, var(--ink) 64%, var(--paper));
+	--hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+	--hairline-strong: color-mix(in srgb, var(--ink) 32%, transparent);
+	--accent-display: var(--pink);
+	--accent-text: var(--ink);
+	--focus-color: var(--pink);
+	background-color: var(--surface-bg);
+	color: var(--surface-fg);
+}
+
+/* Blush — pale pink breathing pause: manifesto, interlude, instagram strip.
+   Pink does not reach 3:1 against blush, so accents fall back to ink. */
+.on-blush {
+	color-scheme: light;
+	--surface-bg: var(--blush);
+	--surface-fg: var(--ink);
+	--fg-strong: var(--ink);
+	--fg-muted: color-mix(in srgb, var(--ink) 66%, var(--blush));
+	--hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+	--hairline-strong: color-mix(in srgb, var(--ink) 32%, transparent);
+	--accent-display: var(--ink);
+	--accent-text: var(--ink);
+	--focus-color: var(--ink);
+	background-color: var(--surface-bg);
+	color: var(--surface-fg);
+}
+
+/* Pink — the single full statement chapter (manifesto). Black type only;
+   the black-on-pink pair is the only text pair that clears AA here. */
+.on-pink {
+	color-scheme: light;
+	--surface-bg: var(--pink);
+	--surface-fg: var(--ink);
+	--fg-strong: var(--ink);
+	--fg-muted: var(--ink);
+	--hairline: color-mix(in srgb, var(--ink) 22%, transparent);
+	--hairline-strong: color-mix(in srgb, var(--ink) 42%, transparent);
+	--accent-display: var(--ink);
+	--accent-text: var(--ink);
+	--focus-color: var(--ink);
+	background-color: var(--surface-bg);
+	color: var(--surface-fg);
+}

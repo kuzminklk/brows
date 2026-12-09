@@ -1,0 +1,24 @@
+.wordmark {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	font-family: var(--font-display), var(--fallback-display);
+	font-weight: var(--weight-display);
+	font-size: inherit;
+	line-height: 0.9;
+	letter-spacing: -0.045em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: inherit;
+}
+
+.mark {
+	flex: none;
+	width: 0.78em;
+	height: auto;
+	color: var(--pink);
+}
+
+.text {
+	display: block;
+}
