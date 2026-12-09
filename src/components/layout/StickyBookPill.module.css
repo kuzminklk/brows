@@ -1,0 +1,86 @@
+/*
+ * Mobile-only sticky booking pill. Full-hot-pink capsule on an ink rail with a
+ * hairline pink border; radius-pill is reserved for this control by the tokens.
+ * It never animates in, so reduced-motion users keep the same control.
+ */
+
+.pill {
+	position: fixed;
+	inset-inline: var(--space-4);
+	bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+	z-index: var(--z-sticky);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-1);
+	width: calc(100% - var(--space-4) * 2);
+	max-width: 26rem;
+	margin-inline: auto;
+	padding: var(--space-1);
+	border: var(--hairline-width) solid var(--pink);
+	border-radius: var(--radius-pill);
+	background-color: var(--ink);
+	color: var(--paper);
+}
+
+.book {
+	flex: 1 1 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	padding: var(--space-2) var(--space-5);
+	border-radius: var(--radius-pill);
+	background-color: var(--pink);
+	color: var(--ink);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label-lg);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-align: center;
+	text-transform: uppercase;
+	white-space: nowrap;
+	transition:
+		background-color var(--duration-base) var(--ease-out),
+		color var(--duration-base) var(--ease-out);
+}
+
+.book:hover,
+.book:focus-visible {
+	background-color: var(--paper);
+	color: var(--ink);
+}
+
+.call {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	padding: var(--space-2) var(--space-4);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label-lg);
+	font-weight: var(--weight-ui);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--paper);
+	white-space: nowrap;
+}
+
+.call:hover,
+.call:focus-visible {
+	color: var(--pink);
+}
+
+@media (min-width: 48rem) {
+	.pill {
+		display: none;
+	}
+}
+
+@media print {
+	.pill {
+		display: none;
+	}
+}

@@ -1,0 +1,201 @@
+/*
+ * Closing chapter on the ink surface: four editorial columns, a hairline footer
+ * bar with copyright, privacy, language links and the Digital Belarus credit.
+ */
+
+.footer {
+	border-top: var(--hairline-width) solid var(--hairline);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--space-7);
+	padding-block: var(--space-8) var(--space-7);
+}
+
+.brand {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-4);
+	max-width: var(--rail);
+}
+
+.wordmark {
+	padding-block: var(--space-1);
+	font-size: clamp(1.5rem, 3vw, 2.25rem);
+	color: var(--surface-fg);
+	transition: color var(--duration-base) var(--ease-out);
+}
+
+.wordmark:hover,
+.wordmark:focus-visible {
+	color: var(--accent-text);
+}
+
+.tagline {
+	font-size: var(--text-small);
+	line-height: var(--leading-body);
+	color: var(--fg-muted);
+}
+
+.sourceNote {
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.navCol,
+.contactCol,
+.followCol {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-4);
+}
+
+/* Navigation labels are read from messages; keep them above the fold of the column. */
+.navCol > :global(.label),
+.contactCol > :global(.label),
+.followCol > :global(.label) {
+	margin: 0;
+}
+
+.contacts {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	width: 100%;
+}
+
+.contact {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+}
+
+.contactLabel {
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.contactValue {
+	margin: 0;
+	font-size: var(--text-small);
+	line-height: var(--leading-body);
+	color: var(--surface-fg);
+}
+
+.contactLink {
+	border-bottom: var(--hairline-width) solid transparent;
+	transition:
+		color var(--duration-base) var(--ease-out),
+		border-color var(--duration-base) var(--ease-out);
+}
+
+.contactLink:hover,
+.contactLink:focus-visible {
+	color: var(--accent-text);
+	border-color: var(--accent-text);
+}
+
+.followList {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-3);
+}
+
+.bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding-block: var(--space-5) var(--space-7);
+	border-top: var(--hairline-width) solid var(--hairline);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+}
+
+.rights {
+	margin: 0;
+}
+
+.bottomLinks {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-5);
+}
+
+.bottomLink {
+	padding-block: var(--space-1);
+	border-bottom: var(--hairline-width) solid transparent;
+	transition:
+		color var(--duration-base) var(--ease-out),
+		border-color var(--duration-base) var(--ease-out);
+}
+
+.bottomLink:hover,
+.bottomLink:focus-visible {
+	color: var(--surface-fg);
+	border-color: var(--accent-text);
+}
+
+.credit {
+	margin: 0;
+}
+
+.creditLink {
+	padding-block: var(--space-1);
+	color: var(--surface-fg);
+	border-bottom: var(--hairline-width) solid var(--hairline-strong);
+	transition:
+		color var(--duration-base) var(--ease-out),
+		border-color var(--duration-base) var(--ease-out);
+}
+
+.creditLink:hover,
+.creditLink:focus-visible {
+	color: var(--accent-text);
+	border-color: var(--accent-text);
+}
+
+@media (min-width: 48rem) {
+	.grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-8) var(--space-6);
+	}
+
+	.brand {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (min-width: 64rem) {
+	.grid {
+		grid-template-columns: 1.4fr 0.8fr 1.2fr 0.8fr;
+		align-items: start;
+	}
+
+	.brand {
+		grid-column: auto;
+	}
+
+	.bottom {
+		flex-wrap: nowrap;
+	}
+}

@@ -1,0 +1,82 @@
+/*
+ * Language switcher: one component, three placements (header rail, footer bar,
+ * mobile-menu panel). The active locale uses `--accent-text`, so pink appears
+ * only on ink and falls back to ink on the light footer surfaces.
+ */
+
+.base {
+	display: flex;
+	align-items: center;
+}
+
+.list {
+	display: flex;
+	align-items: center;
+}
+
+.item {
+	display: flex;
+	align-items: center;
+}
+
+.header {
+	gap: var(--space-2);
+}
+
+.header .item + .item::before {
+	content: '/';
+	margin-inline-end: var(--space-2);
+	color: var(--hairline-strong);
+}
+
+.footer {
+	gap: var(--space-3);
+}
+
+.footer .item + .item::before {
+	content: '/';
+	margin-inline-end: var(--space-2);
+	color: var(--hairline-strong);
+}
+
+.menu {
+	gap: var(--space-4);
+}
+
+.link {
+	display: inline-flex;
+	align-items: center;
+	padding-block: var(--space-1);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label);
+	font-weight: var(--weight-strong);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+	transition: color var(--duration-base) var(--ease-out);
+}
+
+.menu .link {
+	font-size: var(--text-label-lg);
+}
+
+.link:hover,
+.link:focus-visible {
+	color: var(--surface-fg);
+}
+
+.active {
+	color: var(--accent-text);
+}
+
+.active:hover,
+.active:focus-visible {
+	color: var(--accent-text);
+}
+
+/* Mobile-menu placement: the list sits alone in the panel, so it needs its own
+   spacing (there are no slash separators in this variant). */
+.menu .list {
+	gap: var(--space-4);
+}

@@ -1,0 +1,67 @@
+/*
+ * Anchor navigation list shared by the sticky header and the footer.
+ * The header variant is a horizontal rail; the footer variant stacks.
+ */
+
+.list {
+	display: flex;
+	align-items: center;
+}
+
+.item {
+	display: flex;
+}
+
+.header {
+	gap: var(--space-5);
+}
+
+.footer {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-2);
+}
+
+.link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	padding-block: var(--space-1);
+	font-family: var(--font-body), var(--fallback-body);
+	font-size: var(--text-label-lg);
+	font-weight: var(--weight-ui);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--fg-muted);
+	transition: color var(--duration-base) var(--ease-out);
+}
+
+/* Hairline underline that draws in from the left on hover/focus. */
+.link::after {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	height: var(--hairline-width);
+	background-color: var(--accent-text);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform var(--duration-base) var(--ease-out);
+}
+
+.link:hover,
+.link:focus-visible {
+	color: var(--surface-fg);
+}
+
+.link:hover::after,
+.link:focus-visible::after {
+	transform: scaleX(1);
+}
+
+.footer .link {
+	font-size: var(--text-small);
+	letter-spacing: 0;
+	text-transform: none;
+}
