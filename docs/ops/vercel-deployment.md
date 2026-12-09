@@ -16,18 +16,40 @@ outside the repository (see [Authentication](#authentication)).
 
 ## Live deployment
 
-_Filled in after the first successful production deployment._
+Production is deployed and verified (2026-12-10, v1 launch).
 
-| Item            | Value                                                                      |
-| --------------- | -------------------------------------------------------------------------- |
-| Project         | `oh-brovi` — `prj_Z6AhqOQ0VOJwgeNzfD42BGvHBIew`, team `kuzminklk-projects` |
-| Deployment      | _pending_                                                                  |
-| Deployed commit | _pending_                                                                  |
-| Canonical URL   | <https://oh-brovi.vercel.app>                                              |
-| Git integration | _pending_ — GitHub `kuzminklk/brows`, production branch `main`             |
-| Build           | Next.js preset, Node.js 24.x, `pnpm install` + `pnpm build`                |
-| Environment     | `NEXT_PUBLIC_SITE_URL=https://oh-brovi.vercel.app` (production + preview)  |
-| Static routes   | `/ru`, `/be`, `/en`, `/{locale}/privacy` prerendered                       |
+| Item            | Value                                                                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Project         | `oh-brovi` — `prj_Z6AhqOQ0VOJwgeNzfD42BGvHBIew`, team `kuzminklk-projects`                                                            |
+| Deployment      | `dpl_4bXxjHdydvjzZxkwWiAZHe8z81vd` — **READY**, target `production`, source `git` (first build via the `production-main` deploy hook) |
+| Deployed commit | `15e60e3` — "docs: project guide, specs, decisions and deployment runbook"                                                            |
+| Canonical URL   | **<https://oh-brovi.vercel.app>**                                                                                                     |
+| Aliases         | `oh-brovi-kuzminklk-projects.vercel.app`, `oh-brovi-git-main-kuzminklk-projects.vercel.app`, immutable build host                     |
+| Git integration | connected: GitHub `kuzminklk/brows`, production branch `main`                                                                         |
+| Deploy hook     | `production-main` (id `7FZmBaRr9F`) for `main`; URL stored outside the repo at `~/.config/oh-brovi/vercel-deploy-hook` (mode `600`)   |
+| Build           | Next.js preset, Node.js 24.x, `pnpm install` + `pnpm build`; 11/11 static routes generated                                            |
+| Environment     | `NEXT_PUBLIC_SITE_URL=https://oh-brovi.vercel.app` (production + preview) pins canonical/hreflang/OG                                  |
+| Static routes   | `/ru`, `/be`, `/en`, `/{locale}/privacy` prerendered; `/[locale]/[...rest]` on demand for the localized 404                           |
+
+Verified after `READY`:
+
+| URL                                                    | Result                                                            |
+| ------------------------------------------------------ | ----------------------------------------------------------------- |
+| <https://oh-brovi.vercel.app/>                         | `307` → `/ru`                                                     |
+| <https://oh-brovi.vercel.app/ru>                       | `200`; «Ох Брови — студия бровей, ресниц и маникюра в Волковыске» |
+| <https://oh-brovi.vercel.app/be>                       | `200`; «Ох Брови — студыя броваў, вейкаў і манікюру ў Ваўкавыску» |
+| <https://oh-brovi.vercel.app/en>                       | `200`; "Oh Brovi — brow, lash and nail studio in Volkovysk"       |
+| `/{locale}/privacy`                                    | `200` in all three locales                                        |
+| `/ru/unknown-page`                                     | `404` with the localized not-found page                           |
+| `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | `200`                                                             |
+| `/og/og-{ru,be,en}.jpg`, `/brand/favicon.svg`          | `200`                                                             |
+
+Canonical URLs, hreflang alternates and `og:url` use `https://oh-brovi.vercel.app` because
+`NEXT_PUBLIC_SITE_URL` is set at build time; adding a custom domain later means updating that
+variable and rebuilding.
+
+The deploy hook path is referenced in this repo, its value never. If the hook is rotated in the
+dashboard, overwrite `~/.config/oh-brovi/vercel-deploy-hook` with the new URL.
 
 ## Prerequisites
 

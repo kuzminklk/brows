@@ -65,7 +65,9 @@ content, sections developer, pages developer, QA).
 5. Added SEO (per-locale metadata, hreflang, sitemap, JSON-LD, per-locale OG images),
    accessibility and reduced-motion support
 6. Documented the architecture, design system, content provenance and deployment
-7. Published the repository on GitHub and launched production on Vercel
+7. Published the repository on GitHub and launched production on Vercel —
+   <https://oh-brovi.vercel.app> (`dpl_4bXxjHdydvjzZxkwWiAZHe8z81vd`, verified in
+   [docs/qa/2026-12-10-launch.md](docs/qa/2026-12-10-launch.md))
 
 ### Pages
 
