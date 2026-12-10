@@ -118,9 +118,10 @@ Agent: DeepSeek Harness
 Model: DeepSeek V4.1 Flash (Max)
 ```
 
-Use the actual harness/model that produced the commit; add effort/role qualifiers in
-parentheses (e.g. `(Max, Orchestrator)`). Never add trailers on behalf of a human author and do
-not duplicate trailers when amending.
+Use the actual harness/model that produced the commit; add effort/tier qualifiers in
+parentheses (e.g. `(Max)`). `Orchestrator` is only for Antigravity plan/execute runs — never append
+it to a DeepSeek Harness trailer. Never add trailers on behalf of a human author and do not
+duplicate trailers when amending.
 
 **Deployment (Vercel).** Follow [docs/ops/vercel-deployment.md](docs/ops/vercel-deployment.md):
 the standalone GitHub repo is connected to the Vercel project through the Git integration; a
